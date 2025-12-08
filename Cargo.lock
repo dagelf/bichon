@@ -488,6 +488,7 @@ dependencies = [
  "urlencoding",
  "utf7-imap",
  "webpki-roots",
+ "zstd",
 ]
 
 [[package]]

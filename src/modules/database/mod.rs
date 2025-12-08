@@ -17,6 +17,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 use crate::modules::account::migration::{AccountV1, AccountV2};
+use crate::modules::archive::ArchiveFile;
 use crate::modules::autoconfig::CachedMailSettings;
 use crate::modules::error::code::ErrorCode;
 use crate::modules::error::BichonResult;
@@ -69,6 +70,7 @@ impl ModelsAdapter {
         self.register_model::<OAuth2AccessToken>();
         self.register_model::<Proxy>();
         self.register_model::<MboxFile>();
+        self.register_model::<ArchiveFile>();
     }
 }
 

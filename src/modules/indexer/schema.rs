@@ -22,6 +22,7 @@ use std::sync::{Arc, LazyLock};
 use crate::modules::indexer::fields::{EnvelopeFields, *};
 use tantivy::schema::{FacetOptions, Field, INDEXED};
 use tantivy::schema::{Schema, FAST, STORED, STRING, TEXT};
+use crate::modules::indexer::fields::{F_ARCHIVE_PATH, F_ARCHIVE_OFFSET, F_ARCHIVE_COMPRESSED_SIZE};
 
 static ENVELOPE_FIELDS: LazyLock<Arc<EnvelopeFields>> = LazyLock::new(|| {
     let (_, fields) = SchemaTools::create_envelope_schema();
@@ -119,6 +120,9 @@ impl SchemaTools {
         let f_mbox_id = builder.add_u64_field(F_MBOX_ID, STORED | FAST);
         let f_mbox_offset = builder.add_u64_field(F_MBOX_OFFSET, STORED | FAST);
         let f_mbox_len = builder.add_u64_field(F_MBOX_LEN, STORED | FAST);
+        let f_archive_path = builder.add_text_field(F_ARCHIVE_PATH, STRING | STORED);
+        let f_archive_offset = builder.add_u64_field(F_ARCHIVE_OFFSET, STORED | FAST);
+        let f_archive_compressed_size = builder.add_u64_field(F_ARCHIVE_COMPRESSED_SIZE, STORED | FAST);
         let fields = EmlFields {
             f_id,
             f_account_id,
@@ -126,6 +130,9 @@ impl SchemaTools {
             f_mbox_id,
             f_mbox_offset,
             f_mbox_len,
+            f_archive_path,
+            f_archive_offset,
+            f_archive_compressed_size,
         };
         (builder.build(), fields)
     }

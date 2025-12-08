@@ -41,6 +41,10 @@ pub const F_MBOX_ID: &str = "mbox_id";
 pub const F_MBOX_OFFSET: &str = "mbox_offset";
 pub const F_MBOX_LEN: &str = "mbox_len";
 
+pub const F_ARCHIVE_PATH: &str = "archive_path";
+pub const F_ARCHIVE_OFFSET: &str = "archive_offset";
+pub const F_ARCHIVE_COMPRESSED_SIZE: &str = "archive_compressed_size";
+
 pub const F_ID: &str = "id";
 pub struct EnvelopeFields {
     pub f_id: Field,
@@ -70,4 +74,7 @@ pub struct EmlFields {
     pub f_mbox_id: Field,
     pub f_mbox_offset: Field,
     pub f_mbox_len: Field,
+    pub f_archive_path: Field,
+    pub f_archive_offset: Field,
+    pub f_archive_compressed_size: Field,
 }
